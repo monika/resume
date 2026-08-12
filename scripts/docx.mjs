@@ -54,10 +54,9 @@ import {
 const outDir = join(root, "docx");
 
 // ── Config ─────────────────────────────────────────────────────────────
-const NAME = "Jesse Vaughan";
+const NAME = "Monika Hoex";
 const PDF_SUFFIX = {
-  creative: "Creative-Brand-Leader",
-  engineering: "Engineer-Web-Architect",
+  "design-engineer": "Design-Engineer",
 };
 
 // ── Building blocks ────────────────────────────────────────────────────

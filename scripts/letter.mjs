@@ -37,7 +37,7 @@ import {
 import { parseFlags, failArgs } from "./lib/cli.mjs";
 
 const outDir = join(root, "docx");
-const NAME = "Jesse Vaughan";
+const NAME = "Monika Hoex";
 const META_SEP = " · ";
 
 /** Greeting, body, sign-off. What goes in a textarea. */

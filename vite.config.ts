@@ -11,10 +11,17 @@ const lettersModule = includeLetters
   ? './src/data/letters.ts'
   : './src/data/letters.empty.ts'
 
-// base defaults to "/" (subdomain deploy). For a subpath deploy
-// (example.com/resume/), set VITE_BASE=/resume/ at build time. Note that
-// the font @font-face URLs and the avatar are absolute /… paths; a
-// subpath deploy would also need those made base-relative.
+// base defaults to "/" (subdomain or domain-root deploy). For a subpath
+// deploy (example.com/resume/), set VITE_BASE=/resume/ at build time.
+//
+// Public assets referenced by an absolute /… path (fonts in resume.css,
+// favicons in index.html) get the base prefixed in automatically, but only
+// when Vite can find the file on disk at build time — the CI-restored
+// licensed fonts need to exist in public/fonts/ before this build runs, or
+// they're left unprefixed and 404 under a subpath. Assets referenced from a
+// plain JS/JSX string (the avatar <img>, pdfHref() in tracks.ts) are outside
+// Vite's asset pipeline and are made base-relative by hand instead, via
+// import.meta.env.BASE_URL.
 export default defineConfig({
   base: process.env.VITE_BASE ?? '/',
   plugins: [react()],

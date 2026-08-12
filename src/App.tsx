@@ -44,6 +44,7 @@ function App() {
       <Toolbar
         track={track}
         onChange={setTrack}
+        name={resolved.name}
         portfolioUrl={siteHref(resolved.contact)}
       />
       <Resume resume={resolved} />
@@ -53,6 +54,7 @@ function App() {
         name={resolved.name}
         role={resolved.role}
         portfolioUrl={siteHref(resolved.contact)}
+        siteLabel={resolved.contact.site}
       />
     </>
   );

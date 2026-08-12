@@ -21,12 +21,14 @@ export function MobileNotice({
   name,
   role,
   portfolioUrl,
+  siteLabel,
 }: {
   track: Track;
   onChange: (track: Track) => void;
   name: string;
   role: string;
   portfolioUrl: string;
+  siteLabel: string;
 }) {
   return (
     <div className="mobile-notice">
@@ -66,7 +68,7 @@ export function MobileNotice({
         </a>
 
         <a className="mobile-notice__link" href={portfolioUrl}>
-          jessevaughan.com
+          {siteLabel}
         </a>
       </div>
     </div>

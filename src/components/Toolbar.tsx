@@ -21,10 +21,12 @@ import { CodeIcon, DownloadIcon, PortfolioIcon } from "./icons";
 export function Toolbar({
   track,
   onChange,
+  name,
   portfolioUrl,
 }: {
   track: Track;
   onChange: (track: Track) => void;
+  name: string;
   portfolioUrl: string;
 }) {
   return (
@@ -74,7 +76,7 @@ export function Toolbar({
         <a
           className="toolbar__icon"
           href={portfolioUrl}
-          aria-label="Jesse Vaughan's portfolio"
+          aria-label={`${name}'s portfolio`}
           title="Portfolio"
         >
           <PortfolioIcon />

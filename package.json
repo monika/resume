@@ -10,8 +10,8 @@
     "preview": "vite preview",
     "pdf": "INCLUDE_LETTERS=1 npm run build && node scripts/pdf.mjs",
     "docx": "node scripts/docx.mjs",
-    "publish:dist": "node scripts/publish.mjs",
-    "ship": "npm run pdf && npm run build && node scripts/publish.mjs",
+    "publish:dist": "VITE_BASE=/resume/ node scripts/publish.mjs",
+    "ship": "npm run pdf && VITE_BASE=/resume/ npm run build && VITE_BASE=/resume/ node scripts/publish.mjs",
     "keywords": "node scripts/keywords.mjs",
     "letter": "node scripts/letter.mjs",
     "readme": "node scripts/readme.mjs"

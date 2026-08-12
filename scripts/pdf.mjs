@@ -35,12 +35,12 @@ const MIME = {
 
 // ── Config: edit this block for your own resume ────────────────────────
 // Name used for the PDF filenames.
-const NAME = "Jesse Vaughan";
+const NAME = "Monika Hoex";
 
 // One entry per track (ids must match those in src/tracks.ts):
 //   id             the ?track= value; must match src/tracks.ts.
-//   name           PDF filename suffix, e.g. "Creative-Brand-Leader" ->
-//                  Jesse-Vaughan-Resume-Creative-Brand-Leader.pdf.
+//   name           PDF filename suffix, e.g. "Design-Engineer" ->
+//                  Monika-Hoex-Resume-Design-Engineer.pdf.
 //   order          section labels that must appear in this sequence in the
 //                  extracted text. This is the ATS reading-order guarantee
 //                  (main column before the sidebar). Edit to your headings.
@@ -53,11 +53,11 @@ const NAME = "Jesse Vaughan";
 //                  deliberately keep off this track. Optional; [] to skip.
 const TRACKS = [
   {
-    id: "creative",
-    name: "Creative-Brand-Leader",
+    id: "design-engineer",
+    name: "Design-Engineer",
     order: [
-      "Jesse Vaughan",
-      "hello@jessevaughan.com",
+      "Monika Hoex",
+      "monika@monika.dev",
       "Summary",
       "Career Highlights",
       "Experience",
@@ -65,47 +65,16 @@ const TRACKS = [
       "Education",
     ],
     mustContain: [
-      "Jesse Vaughan",
-      "Creative & Brand Leader",
-      "AdRoll",
-      "Head of Creative",
-      "Senior Manager, Creative",
-      "Creative Leadership",
-      "creative direction",
-      "design systems",
-      "CMS architecture and migration",
-    ],
-    mustNotContain: ["Statamic", "Laravel"], // creative stays generic on the named stack
-  },
-  {
-    id: "engineering",
-    name: "Engineer-Web-Architect",
-    order: [
-      "Jesse Vaughan",
-      "hello@jessevaughan.com",
-      "Summary",
-      "Career Highlights",
-      "Experience",
-      "Core Skills",
-      "Education",
-    ],
-    mustContain: [
-      "Jesse Vaughan",
+      "Monika Hoex",
       "Design Engineer",
-      "Web Architect",
       "AdRoll",
-      "Statamic",
-      "Laravel",
-      "React",
-      "GitHub Actions",
-      "Cloudflare",
-      "Fastly",
-      "localization",
-      "incident response",
-      "DDoS",
+      "GEO/AEO",
+      "structured data",
+      "Schema.org",
+      "technical SEO",
       "JavaScript",
     ],
-    mustNotContain: ["#DareToGrow", "brand-confusion"], // DareToGrow never on engineering
+    mustNotContain: [],
   },
 ];
 // ───────────────────────────────────────────────────────────────────────

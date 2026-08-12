@@ -1,298 +1,130 @@
-import { perTrack, type ResumeData } from "../resume-schema";
+import type { ResumeData } from "../resume-schema";
 
 export const resume: ResumeData = {
-  name: "Jesse Vaughan",
+  name: "Monika Hoex",
 
-  role: perTrack("Creative & Brand Leader", "Design Engineer · Web Architect"),
+  role: "Design Engineer",
 
   contact: {
-    site: "jessevaughan.com",
-    siteUrl: "https://www.jessevaughan.com",
-    email: "hello@jessevaughan.com",
-    phone: "410-707-4274",
-    linkedin: "in/jessesvaughan",
-    linkedinUrl: "https://www.linkedin.com/in/jessesvaughan",
-    location: "Joshua Tree, CA",
+    site: "monika.dev",
+    email: "monika@monika.dev",
+    phone: "(925) 759-2817",
+    linkedin: "in/monikahoex",
+    linkedinUrl: "https://www.linkedin.com/in/monikahoex",
+    location: "Tacoma, WA",
   },
 
-  summary: perTrack(
-    // creative
-    `Sixteen years across brand, web, and campaigns, the last nine-plus in creative leadership for a global SaaS marketing org. I've built and led distributed teams and run creative through three company-wide brand transformations. That work runs on a design and development background I still use daily, from the martech stack to the website itself.`,
-    // engineering
-    `Design engineer and web architect with sixteen years building and owning production web properties end to end, across frontend, CMS architecture and migration, localization, and the infrastructure behind them. I owned AdRoll's site for twelve years. I also led creative for the marketing org at the same global SaaS company, so I move easily between writing the code, setting technical direction, and defending it to non-technical partners.`,
-  ),
+  summary: `Web designer and developer fluent in visual design and front-end development. Systems-based thinking for efficiency and maintainability. Initiated a GEO/AEO pilot program at AdRoll that delivered a +24.1% organic search lift, and delivered web work for brands including OLIPOP, Salesforce, Microsoft, UFC, and Linkin Park.`,
 
-  highlights: perTrack(
-    // creative
-    [
-      `Led creative through three company-wide brand transformations, including a 2018 rebrand developed with the CEO and C-suite, a 2019 refresh and website rebuild, and the 2025 consolidation of two brands into one. Credited as Creative Director on the 2019 and 2025 work. Defined the visual and messaging systems marketing ran on.`,
-      `Led creative direction on #DareToGrow, a brand campaign with 15 documentary-style customer videos. It ran during a period when the company saw +65% account signups and +95% site traffic.`,
-      `Promoted from web designer to Head of Creative across twelve years at AdRoll, and stayed hands-on in the web platform I architected and owned.`,
-    ],
-    // engineering
-    [
-      `Rebuilt three companies' websites: Selectica on ExpressionEngine (2013), OneLogin on Statamic (2014), and AdRoll on Statamic (2015–16). At AdRoll, was the only web designer and developer for four to five years, then extended front-end ownership into twelve years of running the full stack and infrastructure.`,
-      `Pushed the rebuild from the growth team, pitches and justifications included, then migrated AdRoll from Drupal/Pantheon to a flat-file Statamic build in 2015–16. Owned the content model, the editorial system, and localization into ten locales across seven regions via Smartling. Cut hosting and deploy costs 80%, to $3,600 a year.`,
-      `Owned the full production web stack, from Fastly, Cloudflare, DigitalOcean, and Laravel Forge through provisioning, scaling, server-upgrade decisions, and CI/CD via GitHub Actions. Two outages in that time.`,
-    ],
-  ),
+  highlights: [
+    `Designed and built the modular component system behind AdRoll's 3.0 rebrand, and initiated a GEO/AEO pilot program that delivered a +24.1% organic search lift across selected topical content during GTM marketing motions.`,
+    `Conceived and owned site-wide search at AdRoll, curating the default search experience to capture 95% of empty-state clicks on six high-intent pages.`,
+    `Diagnosed a newsroom content gap costing 1,500+ search impressions at sub-1% CTR, then built a self-service publishing framework for non-technical stakeholders that drove 3,100+ post-launch views.`,
+  ],
 
   experience: [
     {
-      company: "AdRoll (NextRoll)",
+      company: "AdRoll",
       roles: [
-      {
-        title: "Head of Creative - Marketing",
-        start: { year: 2022, month: 2 },
-        end: { year: 2026, month: 8 },
-        lede: perTrack(
-          // creative
-          `Led creative for a global SaaS marketing organization, from vision and narrative to the design systems.`,
-          // engineering
-          `Owned and architected the web platform for a global SaaS marketing org, and led its creative team.`,
-        ),
-        // It was dumb to keep these different so temporarily placing them in the same place before re-wiring
-        note: {
-          text: "Functional title. Title of record is Senior Manager, Creative.",
-          placement: perTrack("top", "top"),
-        },
-        bullets: perTrack(
-          // creative
-          [
-            `Directed the 2025 consolidation of AdRoll and RollWorks into a single brand, from the Organic Intelligence brand mood through brand architecture, messaging systems, and a full site migration. The guidelines became the company's source of truth for brand decisions.`,
-            `Built and led a distributed creative team of up to seven across the US, spanning design, web, video, and copy.`,
-            `Set creative strategy with the CMO, VP of Marketing, and brand leadership.`,
-            `Built an AI-assisted workflow with Claude Code to turn templated site sections into CMS-editable entries. It retired a standing copy/paste ticket queue and moved routine edits to self-serve.`,
-            `Built AI skills carrying the brand voice for the team, and set standards for where AI belonged.`,
-            `Founding board member of RollAsia (2018–2026), the company's Asian and Pacific Islander employee resource group. Built and hosted company-wide programming and speaker events.`,
-          ],
-          // engineering
-          [
-            `Ran adroll.com on a flat-file Statamic build with page templates, reusable modules, and an editorial system that let marketing ship edits without engineering.`,
-            `Built an AI-assisted workflow with Claude Code to convert hardcoded template sections into CMS-editable entries. Retired a standing copy/paste ticket queue and moved routine edits to self-serve.`,
-            `Built tooling for teams using AI assistants, with skills carrying brand voice and standards for where AI belonged.`,
-            `Led the site migration behind the 2025 AdRoll–RollWorks brand consolidation, porting RollWorks content into the existing adroll.com build and retiring rollworks.com to a redirect.`,
-            `Responded to the 2023 Super Bowl DDoS alongside security and ops, scaling servers to absorb the flood before devops blocked the offending IP ranges. Then built a standing bot blocklist into Fastly with devops.`,
-            `Hired web designers and developers to carry day-to-day site work, and kept ownership and my hands in the code.`,
-          ],
-        ),
-      },
-      {
-        title: "Manager II, Creative - Marketing",
-        start: { year: 2020, month: 2 },
-        end: { year: 2022, month: 1 },
-        bullets: perTrack(
-          // creative
-          [
-            `Ran creative review for the team and kept brand expression consistent across marketing.`,
-          ],
-          // engineering
-          [
-            `Maintained and evolved the core Statamic build and web design system, and set the front-end standard for the team, while directing creative. Ran two business websites, three sites technically, after the 2018 brand split.`,
-          ],
-        ),
-      },
-      {
-        title: "Manager, Creative - Marketing",
-        start: { year: 2018, month: 2 },
-        end: { year: 2020, month: 1 },
-        bullets: perTrack(
-          // creative
-          [
-            `Inherited the full creative team in late 2017 when the head of creative departed, then led direction across design, web, and video as hiring manager.`,
-            `Mentored a graphic designer into web through the 2016 rebuild. After the 2018 split they took the RollWorks site independently and built a UI/UX career from it.`,
-          ],
-          // engineering
-          [
-            `Inherited the full creative team in late 2017 while continuing to own the web build. Mentored a graphic designer into web development, and after the split they took the RollWorks site on their own.`,
-          ],
-        ),
-      },
-      {
-        title: "Team Lead, Web Design - Marketing",
-        start: { year: 2017, month: 2 },
-        end: { year: 2018, month: 1 },
-        // Creative is the space-constrained track at one page, so this role goes
-        // title-only there (its neighbors already are). Engineering has the room
-        // and keeps the line.
-        bullets: perTrack(
-          [],
-          ["First direct report while still owning the web platform hands-on."],
-        ),
-      },
-      // The early IC years, split into real dated entries rather than one
-      // lumped "Earlier" block. Titles are the ones on LinkedIn. Kept
-      // title-only: the substance (the Statamic/ExpressionEngine rebuilds, the
-      // Drupal migration, Smartling) already lives in Career Highlights, so
-      // bullets here would just duplicate it.
-      {
-        title: "Web Designer - Marketing",
-        // Months here (and on OneLogin below) disambiguate the Nov 2014 handoff
-        // so the two don't both read as a bare, overlapping "2014".
-        start: { year: 2014, month: 11 },
-        end: { year: 2017, month: 1 },
-        bullets: perTrack([], []),
-      },
-      ],
-    },
-    {
-      company: "OneLogin",
-      roles: [
-      {
-        title: "Web Developer & Designer - Marketing",
-        start: { year: 2014, month: 1 },
-        end: { year: 2014, month: 11 },
-        bullets: perTrack([], []),
-      },
-      ],
-    },
-    {
-      company: "Selectica",
-      roles: [
-      {
-        title: "Web Developer & Designer - Marketing",
-        start: { year: 2013, month: 3 },
-        end: { year: 2013, month: 12 },
-        bullets: perTrack([], []),
-      },
-      ],
-    },
-    {
-      company: "Visual Data Systems",
-      roles: [
-      {
-        title: "Senior Web Designer & Developer",
-        start: { year: 2011, month: 2 },
-        end: { year: 2013, month: 2 },
-        bullets: perTrack([], []),
-      },
-      ],
-      // Tenure only: these keep the earliest date at Dec 2009, which is what
-      // makes the "sixteen years" claim add up to a parser doing the math.
-      earlier: [
         {
-          title: "Web Designer & Developer",
-          start: { year: 2010, month: 3 },
-          end: { year: 2011, month: 1 },
+          title: "Principal Web Designer & Developer",
+          start: { year: 2023, month: 9 },
+          end: { year: 2026, month: 6 },
+          bullets: [
+            `Designed and built the modular component system behind AdRoll's 3.0 rebrand.`,
+            `Initiated a GEO/AEO pilot program at AdRoll that delivered a +24.1% organic search lift across selected topical content during GTM marketing motions.`,
+            `Conceived and owned site-wide search, including cross-team analytics reporting; curated the default search experience to capture 95% of empty-state clicks on six high-intent pages.`,
+            `Diagnosed and closed a newsroom content gap (1,500+ search impressions at sub-1% CTR per GSC) by syndicating existing content into search and building a self-service publishing framework for non-technical stakeholders, driving 3,100+ post-launch views.`,
+          ],
         },
         {
-          title: "Web Design & Development Intern",
-          start: { year: 2009, month: 12 },
-          end: { year: 2010, month: 2 },
+          title: "Senior Web Designer & Developer",
+          start: { year: 2020, month: 3 },
+          end: { year: 2023, month: 9 },
+          bullets: [
+            `Designed, developed, and maintained AdRoll's marketing website and design systems across multiple platforms and code bases.`,
+            `Delivered go-to-market launch pages, built dashboards and reporting tools for the team, and managed agency support.`,
+          ],
+        },
+      ],
+    },
+    {
+      company: "Self-Employed",
+      roles: [
+        {
+          title: "Front-end Developer",
+          start: { year: 2016, month: 10 },
+          end: { year: 2020, month: 3 },
+          bullets: [
+            `Built responsive, accessible websites for clients on commercial CMS platforms and static site generators.`,
+            `Ran technical SEO audits and implemented fixes to improve organic visibility.`,
+            `Designed and developed HTML email templates and campaigns.`,
+            `Served as the technical liaison between clients and third-party platforms and vendors.`,
+          ],
+        },
+      ],
+    },
+    {
+      company: "Sparkart Group, Inc.",
+      roles: [
+        {
+          title: "Interaction Designer",
+          start: { year: 2004, month: 10 },
+          end: { year: 2016, month: 2 },
+          bullets: [
+            `Created visual designs, wireframes, prototypes, and front-end markup across industry-standard CMS platforms for enterprise clients including America's Cup, Microsoft, and UFC.`,
+            `Built and maintained documentation, pattern libraries, and asset libraries used across the design and development team.`,
+            `Partnered with account managers on client technical expectations and project budgets.`,
+          ],
         },
       ],
     },
   ],
 
   skills: {
-    heading: perTrack("Skills", "Core Skills"),
-    groups: perTrack(
-      // creative
-      [
-        {
-          heading: "Brand & Creative Strategy",
-          items: [
-            "brand evolution",
-            "creative direction",
-            "brand systems",
-            "messaging",
-          ],
-        },
-        {
-          heading: "Creative Leadership",
-          items: [
-            "team building",
-            "mentorship",
-            "creative operations",
-            "player-coach",
-          ],
-        },
-        {
-          heading: "Campaign Direction",
-          items: [
-            "integrated",
-            "digital & web",
-            "video",
-            "experiential",
-            "visual storytelling",
-          ],
-        },
-        {
-          heading: "Technical Fluency",
-          items: [
-            "design systems",
-            "CMS architecture and migration",
-            "HTML/CSS/JS",
-            "Figma",
-            "Adobe CC",
-            "HubSpot",
-            "Marketo",
-            "Klaviyo",
-            "GA4",
-            "GTM",
-            "Core Web Vitals",
-            "AI-assisted design & dev workflows",
-          ],
-        },
-      ],
-      // engineering
-      [
-        {
-          heading: "Web Architecture & Development",
-          items: [
-            "HTML / Sass / JavaScript",
-            "Statamic / Laravel",
-            "Astro",
-            "CMS architecture and migration (content modeling, editorial systems)",
-            "component & design systems",
-            "React / Next.js (working knowledge)",
-            "AI-assisted design & dev workflows (Claude Code)",
-          ],
-        },
-        {
-          heading: "Side Project",
-          items: [
-            "Built this resume as a React and TypeScript app during time off. Print-first, with a PDF and DOCX build.",
-          ],
-        },
-        {
-          heading: "Infrastructure & Ops",
-          items: [
-            "Fastly",
-            "Cloudflare",
-            "DigitalOcean",
-            "Laravel Forge",
-            "DNS",
-            "CI/CD (GitHub Actions)",
-            "Core Web Vitals",
-            "incident response",
-          ],
-        },
-        {
-          heading: "Localization & Martech",
-          items: [
-            "Smartling",
-            "HubSpot (HubL, CLI)",
-            "GA4 (Google Analytics 4) / GTM (Google Tag Manager)",
-          ],
-        },
-        {
-          heading: "Design & Creative",
-          items: [
-            "creative direction",
-            "design systems",
-            "Figma",
-            "Adobe Creative Suite",
-            "creative team leadership",
-          ],
-        },
-      ],
-    ),
+    heading: "Skills",
+    groups: [
+      {
+        heading: "Search & Structured Data",
+        items: [
+          "GEO/AEO",
+          "structured data",
+          "Schema.org",
+          "entity disambiguation",
+          "technical SEO",
+        ],
+      },
+      {
+        heading: "Front-End Development",
+        items: [
+          "semantic HTML",
+          "responsive web development",
+          "CSS Grid and Flexbox",
+          "Sass",
+          "JavaScript",
+          "Git and version control",
+          "web performance",
+          "web accessibility (WCAG)",
+          "design systems",
+        ],
+      },
+      {
+        heading: "Collaboration & Communication",
+        items: [
+          "cross-functional collaboration",
+          "facilitation and stakeholder alignment",
+          "technical communication",
+          "documentation and enablement",
+          "prioritization",
+          "discovery and problem definition",
+        ],
+      },
+    ],
   },
 
   education: {
-    degree: "B.A., Visual & Performing Arts",
-    focus: "Graphic Design & Photography",
-    school: "University of Maryland, Baltimore County",
+    degree: "Bachelor of Arts (BA)",
+    focus: "Digital Graphic Design",
+    school: "SAE Expression College",
   },
 };

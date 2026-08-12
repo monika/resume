@@ -33,12 +33,18 @@ const lettersDir = join(root, "src", "data", "letters");
 // These filenames must match pdfHref() in src/tracks.ts, or the download
 // button 404s. All three files derive the same name from the same two parts;
 // none of them can import from the others, so they're hand-synced.
-const NAME = "Jesse Vaughan";
-const PDFS = [
-  `${NAME.replace(/\s+/g, "-")}-Resume-Creative-Brand-Leader.pdf`,
-  `${NAME.replace(/\s+/g, "-")}-Resume-Engineer-Web-Architect.pdf`,
-];
+const NAME = "Monika Hoex";
+const PDFS = [`${NAME.replace(/\s+/g, "-")}-Resume-Design-Engineer.pdf`];
 // ───────────────────────────────────────────────────────────────────────
+
+// Same VITE_BASE env var vite.config.ts reads, so this script serves and
+// crawls dist/ the way the real deploy target will. dist/ itself is always
+// flat (base only changes the URLs baked into the built HTML/JS, not the
+// output layout), so the local server below strips this prefix back off
+// before mapping a request onto a file. Normalized to always have both
+// slashes ("/" or "/resume/") so string comparisons below don't special-case it.
+const baseSegment = (process.env.VITE_BASE ?? "/").replace(/^\/+|\/+$/g, "");
+const BASE = baseSegment ? `/${baseSegment}/` : "/";
 
 async function ensureDist() {
   try {
@@ -68,14 +74,9 @@ async function copyPdfs() {
   return ok;
 }
 
-// Which static file each track is snapshotted into. The default track owns
-// index.html so the bare URL serves it without a rewrite; the others get their
-// own file, which .htaccess maps the clean path onto. `creative.html` exists so
-// the alias URL is also a real file rather than only a client-side redirect.
-const PRERENDER = [
-  { id: "creative", out: ["index.html", "creative.html"] },
-  { id: "engineering", out: ["engineering.html"] },
-];
+// Which static file the track is snapshotted into. The default (and only)
+// track owns index.html so the bare URL serves it without a rewrite.
+const PRERENDER = [{ id: "design-engineer", out: ["index.html"] }];
 
 const MIME = {
   ".html": "text/html",
@@ -117,8 +118,13 @@ function startServer() {
       const pathname = decodeURIComponent(
         new URL(req.url, "http://localhost").pathname,
       );
-      const rel =
-        pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
+      // Strip the base prefix the built HTML/JS requests things under
+      // (e.g. /resume/assets/…) before mapping onto dist/, which has no
+      // such subfolder — base only affects the URLs Vite bakes in.
+      const underBase = pathname.startsWith(BASE)
+        ? pathname.slice(BASE.length)
+        : pathname.replace(/^\/+/, "");
+      const rel = underBase === "" ? "index.html" : underBase;
       const filePath = join(distDir, rel);
       if (!filePath.startsWith(distDir)) return res.writeHead(403).end();
       const body = await readFile(filePath);
@@ -151,8 +157,9 @@ async function prerender(port) {
     for (const { id, out } of PRERENDER) {
       // Loaded by ?track=, which useTrack still honors, because this local
       // server has no rewrite rules. On the real host the app reads the path
-      // instead and resolves to the same track.
-      await page.goto(`http://127.0.0.1:${port}/?track=${id}`, {
+      // instead and resolves to the same track. BASE puts the request under
+      // the same prefix the built app expects to be mounted at.
+      await page.goto(`http://127.0.0.1:${port}${BASE}?track=${id}`, {
         waitUntil: "networkidle0",
       });
       await page.evaluate(async () => {

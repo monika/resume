@@ -56,7 +56,11 @@ export function Masthead({
 
   return (
     <header className="masthead">
-      <img className="avatar" src="/avatar-plated.png" alt="" />
+      <img
+        className="avatar"
+        src={`${import.meta.env.BASE_URL}avatar-plated.png`}
+        alt=""
+      />
       <div className="masthead-row">
         <h1 className="name">{name}</h1>
         <p className="role">{role}</p>
