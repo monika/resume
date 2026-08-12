@@ -16,6 +16,14 @@ export type Track = (typeof TRACKS)[number];
 
 export const DEFAULT_TRACK: Track = "design-engineer";
 
+// import.meta.env only exists under Vite (dev, build, or the app as rendered
+// by pdf.mjs/publish.mjs's headless Chrome). scripts/docx.mjs, keywords.mjs,
+// and letter.mjs bundle this file directly with rolldown via
+// resume-data.mjs, entirely outside Vite, where import.meta.env is undefined
+// — reading .BASE_URL off it there throws before any of those scripts get to
+// run. Guarded so this module loads fine either way.
+const BASE_URL = import.meta.env?.BASE_URL ?? "/";
+
 // Labels for the screen-only track switcher. Unused while TRACKS has one
 // entry (the switcher hides itself), kept typed for when there's more than one.
 export const TRACK_LABELS: Record<Track, string> = {
@@ -29,7 +37,7 @@ export const TRACK_LABELS: Record<Track, string> = {
 // hardcoded "/", so this stays correct under a subpath deploy (VITE_BASE=
 // /resume/, see vite.config.ts) without hand-syncing the path here too.
 export const TRACK_PATHS: Record<Track, string> = {
-  "design-engineer": import.meta.env.BASE_URL,
+  "design-engineer": BASE_URL,
 };
 
 // Every path that resolves to a track, including aliases the canonical map
@@ -56,7 +64,7 @@ const PDF_SUFFIX: Record<Track, string> = {
  * it automatically the way index.html and CSS url()s do.
  */
 export function pdfHref(track: Track): string {
-  return `${import.meta.env.BASE_URL}pdfs/${PDF_OWNER.replace(/\s+/g, "-")}-Resume-${PDF_SUFFIX[track]}.pdf`;
+  return `${BASE_URL}pdfs/${PDF_OWNER.replace(/\s+/g, "-")}-Resume-${PDF_SUFFIX[track]}.pdf`;
 }
 
 export const REPO_URL = "https://github.com/monika/resume";

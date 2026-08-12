@@ -111,7 +111,7 @@ Then re-run the keyword check and give the before/after Top-10 number.
 If it didn't move, say so plainly.
 
 Page fit only matters for the PDF, which tailoring never touches.
-If the user asks for a tailored PDF, run `npm run pdf` and check both tracks with `pdfinfo`, since the creative track is the binding one-page constraint.
+If the user asks for a tailored PDF, run `npm run pdf` and check it with `pdfinfo`, since one page is the binding constraint.
 
 ### 7. report
 

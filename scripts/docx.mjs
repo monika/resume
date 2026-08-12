@@ -2,7 +2,7 @@
 //
 //   node scripts/docx.mjs                 # sync: see below
 //   node scripts/docx.mjs --letter faire  # one copy, titled from the letter
-//   node scripts/docx.mjs --role "Senior Manager, Brand Design" --track creative
+//   node scripts/docx.mjs --role "Senior Manager, Brand Design"   # --track only matters with >1 track
 //
 // Run bare it's a sync, not a one-off: the standing copies (one per track,
 // generic titles) plus one copy per file in ./postings, and it deletes copies

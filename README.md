@@ -345,11 +345,9 @@ Chrome can't embed a live variable instance as real TrueType in a PDF, falling b
 Everything below supports one specific deployment.
 None of it is required to use the tool; [stripping it out](#stripping-it-out) is a short list.
 
-## two tracks
+## one track
 
-This resume ships two positionings, `creative` and `engineering`, sharing one layout and diverging bullet by bullet.
-Each is a real URL I can paste into an application.
-That's a personal choice, not a requirement; see [tracks](#tracks).
+This resume ships a single positioning, `design-engineer`; see [tracks](#tracks) for what a second one would look like.
 
 ## licensed fonts
 
@@ -364,7 +362,7 @@ The step checks the `wOF2` magic bytes after reassembly, since a truncated secre
 ## the public site
 
 Most people forking this will never build a site, and nothing above needs one.
-This copy deploys to [resume.jessevaughan.com](https://resume.jessevaughan.com), which is what the rest of this section covers.
+This copy deploys to [monika.dev/resume](https://monika.dev/resume), which is what the rest of this section covers.
 
 `npm run build` outputs static files to `dist/`; upload that folder anywhere.
 Push to `main` and `.github/workflows/deploy.yaml` restores the fonts, installs poppler, lints, runs `npm run ship`, and rsyncs to DreamHost in about 45 seconds.
@@ -406,7 +404,6 @@ If you only want the resume and the generators:
 
 | to drop | do this |
 | --- | --- |
-| the second track | `TRACKS = ["creative"]` in [`src/tracks.ts`](src/tracks.ts), trim the records below it, drop the extra entry in `scripts/pdf.mjs` |
 | deploying a site | delete `.github/workflows/`, `scripts/publish.mjs`, and the `ship` and `publish:dist` scripts. Keep `build`: `npm run pdf` calls it to render |
 | licensed fonts | already absent. Point `--font-sans` and `--playful` at system fonts and delete the `@font-face` blocks |
 | the avatar | delete the `<img className="avatar">` in [`Masthead.tsx`](src/components/Masthead.tsx) and the `.avatar` rule |

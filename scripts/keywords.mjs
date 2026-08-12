@@ -2,7 +2,7 @@
 //
 //   node scripts/keywords.mjs hook                  # reads postings/hook.txt
 //   node scripts/keywords.mjs postings/hook.txt     # or an explicit path
-//   node scripts/keywords.mjs hook --track engineering
+//   node scripts/keywords.mjs hook --track design-engineer   # only matters with >1 track
 //   node scripts/keywords.mjs hook --role "Associate Design Director"
 //   node scripts/keywords.mjs hook --write         # scaffold tailored/hook.txt
 //
@@ -262,10 +262,10 @@ async function main() {
   const { title } = parsed;
   const posting = raw;
 
-  const { resume, resolveResume } = await loadResumeModule();
+  const { resume, resolveResume, TRACKS } = await loadResumeModule();
   const letter = slug ? await tryLoadLetter(slug) : null;
   const track = args.track ?? letter?.track ?? null;
-  const resolved = resolveResume(resume, track ?? "creative");
+  const resolved = resolveResume(resume, track ?? TRACKS[0]);
 
   const tailoring = slug ? await readTailoring(slug) : null;
   const { resume: tailored, unmatched } = applyTailoring(resolved, tailoring);
