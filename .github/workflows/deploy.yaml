@@ -46,49 +46,11 @@ jobs:
       # render needs. Adds roughly half a minute on a cold cache.
       - run: npm ci
 
-      # Licensed fonts, base64, split across two secrets each because GitHub
-      # caps a secret near 48KB and these run ~75KB encoded. They are
-      # gitignored and must not be committed even encrypted — the Displaay
-      # license grants hosting and rendering rights, not storage in a repo.
-      # Secrets are encrypted at rest and never exposed to fork workflows.
-      #
-      # To regenerate:
-      #   base64 -i FONT.woff2 | tr -d '\n' | split -b 38000 - /tmp/part-
-      #
-      # Archivo is open source and committed directly, so it needs no secret.
+      # No licensed-font restore step: the display face (--playful in
+      # resume.css) is the system serif stack, not a hosted file. Archivo is
+      # open source and committed directly, so it needs no secret either.
       # No .woff: Vite ships an ES-module bundle, so every browser that can run
       # this app supports woff2 and the fallbacks were unreachable.
-      - name: Restore licensed fonts
-        env:
-          SERRIF_LIGHT_A: ${{ secrets.SERRIF_LIGHT_A }}
-          SERRIF_LIGHT_B: ${{ secrets.SERRIF_LIGHT_B }}
-          SERRIF_ITALIC_A: ${{ secrets.SERRIF_ITALIC_A }}
-          SERRIF_ITALIC_B: ${{ secrets.SERRIF_ITALIC_B }}
-          SERRIF_ITALIC_C: ${{ secrets.SERRIF_ITALIC_C }}
-        run: |
-          set -euo pipefail
-          write() {
-            name="$1"; shift
-            joined=""
-            for part in "$@"; do
-              if [ -z "$part" ]; then
-                echo "::error::A secret part for $name is empty."
-                exit 1
-              fi
-              joined="$joined$part"
-            done
-            printf '%s' "$joined" | tr -d '\n' | base64 -d > "public/fonts/$name"
-            # woff2 files start with the magic bytes wOF2. If a split was
-            # botched or a secret truncated, the decode still "succeeds" and
-            # produces garbage, so check the header rather than the exit code.
-            if [ "$(head -c 4 "public/fonts/$name")" != "wOF2" ]; then
-              echo "::error::$name is not a valid woff2 after reassembly."
-              exit 1
-            fi
-          }
-          write SerrifCompressed-Light.woff2       "$SERRIF_LIGHT_A" "$SERRIF_LIGHT_B"
-          write SerrifCompressed-LightItalic.woff2 "$SERRIF_ITALIC_A" "$SERRIF_ITALIC_B" "$SERRIF_ITALIC_C"
-          ls -lh public/fonts/*.woff2 | awk '{print $5, $9}'
 
       # Ubuntu 24.04 (what ubuntu-latest now resolves to) blocks unprivileged
       # user namespaces via AppArmor, and Chrome's sandbox needs them — puppeteer

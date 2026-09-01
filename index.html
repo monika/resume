@@ -6,19 +6,14 @@
     <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Preload the above-the-fold faces (body + display name) so they're
-         ready before first paint and font-display: swap barely flashes.
-         crossorigin is required: fonts are always fetched in CORS mode. -->
+    <!-- Preload the body face so it's ready before first paint and
+         font-display: swap barely flashes. The display name/headings use
+         the system serif stack (see --playful in resume.css), which has
+         nothing to preload. crossorigin is required: fonts are always
+         fetched in CORS mode. -->
     <link
       rel="preload"
       href="/fonts/Archivo-400.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/SerrifCompressed-Light.woff2"
       as="font"
       type="font/woff2"
       crossorigin

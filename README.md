@@ -349,16 +349,6 @@ None of it is required to use the tool; [stripping it out](#stripping-it-out) is
 
 This resume ships a single positioning, `design-engineer`; see [tracks](#tracks) for what a second one would look like.
 
-## licensed fonts
-
-The Serrif faces are **not** in the repo.
-Drop them in `public/fonts/` and they load at dev, build, and PDF time.
-Without them the site falls back to the system stack.
-Nothing in the pipeline will say so: `pdftotext` reads the content stream rather than the glyphs.
-
-CI restores them from base64 repository secrets, split across parts because each runs about 75KB encoded against GitHub's 48KB cap.
-The step checks the `wOF2` magic bytes after reassembly, since a truncated secret still decodes cleanly into garbage.
-
 ## the public site
 
 Most people forking this will never build a site, and nothing above needs one.
@@ -405,7 +395,6 @@ If you only want the resume and the generators:
 | to drop | do this |
 | --- | --- |
 | deploying a site | delete `.github/workflows/`, `scripts/publish.mjs`, and the `ship` and `publish:dist` scripts. Keep `build`: `npm run pdf` calls it to render |
-| licensed fonts | already absent. Point `--font-sans` and `--playful` at system fonts and delete the `@font-face` blocks |
 | the avatar | delete the `<img className="avatar">` in [`Masthead.tsx`](src/components/Masthead.tsx) and the `.avatar` rule |
 | cover letters | leave `src/data/letters/` empty and skip `npm run letter`. Nothing else depends on it |
 | the whole web and PDF side | keep `npm run docx` and `npm run keywords`. They read `src/data/resume.ts` directly and never touch the app |
